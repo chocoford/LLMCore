@@ -4,6 +4,24 @@ import Testing
 
 @Suite("Configuration-driven BYOK")
 struct LLMBYOKConfigurationTests {
+    @Test("OpenRouter auxiliary defaults use DeepSeek without replacing explicit choices")
+    func openRouterAuxiliaryDefault() throws {
+        let configuration = LLMBYOKConfiguration.openRouter
+        #expect(configuration.options.auxiliaryModel == "deepseek/deepseek-chat")
+        #expect(SupportedModel(rawValue: try #require(configuration.options.auxiliaryModel)) == .deepSeekV3)
+        try configuration.validate()
+
+        var custom = configuration
+        custom.options.auxiliaryModel = "vendor/custom-title-model"
+        let restored = try JSONDecoder().decode(LLMBYOKConfiguration.self, from: JSONEncoder().encode(custom))
+        #expect(restored.options.auxiliaryModel == "vendor/custom-title-model")
+
+        // Persisted connections are explicit user configuration, not preset defaults to rewrite.
+        custom.options.auxiliaryModel = "openai/gpt-3.5-turbo"
+        let legacy = try JSONDecoder().decode(LLMBYOKConfiguration.self, from: JSONEncoder().encode(custom))
+        #expect(legacy.options.auxiliaryModel == "openai/gpt-3.5-turbo")
+    }
+
     @Test("Presets are ordinary, key-free configurations", arguments: LLMBYOKPreset.allCases)
     func presetRoundTrip(preset: LLMBYOKPreset) throws {
         let configuration = preset.configuration
