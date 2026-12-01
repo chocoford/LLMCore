@@ -261,7 +261,7 @@ public enum LLMBYOKPreset: String, Codable, CaseIterable, Sendable {
         switch self {
         case .openRouter:
             return .init(baseURL: URL(string: "https://openrouter.ai/api/v1/")!, options: .init(
-                openRouterExtensions: true, supportsImageGeneration: true, auxiliaryModel: SupportedModel.deepSeekV3.rawValue
+                openRouterExtensions: true, supportsImageGeneration: true, auxiliaryModel: SupportedModel.deepSeekV4_1Flash1017.rawValue
             ))
         case .openAI:
             return .init(baseURL: URL(string: "https://api.openai.com/v1/")!, modelMapping: .init(

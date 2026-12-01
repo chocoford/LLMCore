@@ -25,6 +25,7 @@ public enum SupportedModel: ContentModel {
 
     // --- DeepSeek 系 ---
     case deepSeekV3
+    case deepSeekV4_1Flash1017
 
     // --- Mistral 系 ---
     case mistral7b
@@ -73,6 +74,7 @@ public enum SupportedModel: ContentModel {
             case .claudeSonnet4_6: return "anthropic/claude-sonnet-4.6"
             case .claudeHaiku4_5: return "anthropic/claude-haiku-4.5"
             case .deepSeekV3: return "deepseek/deepseek-chat"
+            case .deepSeekV4_1Flash1017: return "deepseek/deepseek-v4.1-flash-1017"
             case .mistral7b: return "mistral-7b-instruct"
             case .mixtral8x7b: return "mixtral-8x7b-instruct"
             case .gemini3_1ProPreview: return "google/gemini-3.1-pro-preview"
@@ -109,6 +111,7 @@ public enum SupportedModel: ContentModel {
             case "anthropic/claude-sonnet-4.6": self = .claudeSonnet4_6
             case "anthropic/claude-haiku-4.5": self = .claudeHaiku4_5
             case "deepseek/deepseek-chat": self = .deepSeekV3
+            case "deepseek/deepseek-v4.1-flash-1017": self = .deepSeekV4_1Flash1017
             case "mistral-7b-instruct": self = .mistral7b
             case "mixtral-8x7b-instruct": self = .mixtral8x7b
             case "google/gemini-3.1-pro-preview": self = .gemini3_1ProPreview
@@ -169,9 +172,11 @@ public enum SupportedModel: ContentModel {
             case .claudeOpus4_7, .claudeOpus4_6, .claudeSonnet4_6, .claudeHaiku4_5:
                 return true
 
-            // --- DeepSeek V3 (纯文本) ---
+            // --- DeepSeek ---
             case .deepSeekV3:
                 return false
+            case .deepSeekV4_1Flash1017:
+                return true
 
             // --- Mistral (纯文本) ---
             case .mistral7b, .mixtral8x7b:
@@ -244,6 +249,8 @@ public enum SupportedModel: ContentModel {
             // --- DeepSeek (OpenRouter catalog) ---
             case .deepSeekV3:
                 return 163_840
+            case .deepSeekV4_1Flash1017:
+                return 1_048_576
 
             // --- Mistral ---
             case .mistral7b, .mixtral8x7b:
@@ -303,6 +310,7 @@ extension SupportedModel {
             case .claudeSonnet4_6: return "Claude Sonnet 4.6"
             case .claudeHaiku4_5: return "Claude Haiku 4.5"
             case .deepSeekV3: return "DeepSeek V3"
+            case .deepSeekV4_1Flash1017: return "DeepSeek V4.1 Flash 1017"
             case .mistral7b: return "Mistral 7B"
             case .mixtral8x7b: return "Mixtral 8x7B"
             case .gemini3_1ProPreview: return "Gemini 3.1 Pro Preview"
@@ -331,7 +339,7 @@ extension SupportedModel {
                 return "OpenAI"
             case .claudeOpus4_7, .claudeOpus4_6, .claudeSonnet4_6, .claudeHaiku4_5:
                 return "Anthropic"
-            case .deepSeekV3:
+            case .deepSeekV3, .deepSeekV4_1Flash1017:
                 return "DeepSeek"
             case .mistral7b, .mixtral8x7b:
                 return "Mistral"
@@ -366,7 +374,7 @@ extension SupportedModel {
         return [
             .gpt5_5, .gpt5_4, .gpt4oMini, .gpt4o, .gpt4oLatest, .gpt35Turbo,
             .claudeHaiku4_5, .claudeOpus4_6, .claudeOpus4_7, .claudeSonnet4_6,
-            .deepSeekV3,
+            .deepSeekV3, .deepSeekV4_1Flash1017,
             .gemini3_1ProPreview, .gemini3FlashPreview,
             .mistral7b, .mixtral8x7b,
             .minimaxM3, .minimaxM2_7, .minimaxM2_5, .minimaxM2,
