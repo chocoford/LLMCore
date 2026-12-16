@@ -19,11 +19,13 @@ public enum LLMChatCompletionsError: Error, LocalizedError, Sendable, Equatable 
 }
 
 public enum LLMChatCompletionsCodec {
+    /// `allowHTTPOnLoopback` is a caller-local validation policy, not an upstream request
+    /// parameter. Only an explicitly selected on-device Direct transport should enable it.
     public static func encode(
         model: String, messages: [ChatMessageContent], tools: [ToolSchema]?,
-        configuration: LLMBYOKConfiguration, stream: Bool
+        configuration: LLMBYOKConfiguration, stream: Bool, allowHTTPOnLoopback: Bool = false
     ) throws -> Data {
-        try configuration.validate()
+        try configuration.validate(allowHTTPOnLoopback: allowHTTPOnLoopback)
         var wire: [[String: Any]] = []
         var toolNames: [String: String] = [:]
         // Images returned by tools must follow ALL tool results, not interrupt their pairing.

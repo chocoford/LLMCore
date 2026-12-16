@@ -198,10 +198,15 @@ public struct LLMBYOKConfiguration: Codable, Equatable, Sendable {
     }
 
     /// Syntactic checks are shared with the App. DNS/IP checks are a backend responsibility.
-    public func validate() throws {
+    /// Only callers that connect directly on the user's device should opt in to loopback HTTP.
+    /// Accepts only localhost, 127.0.0.1 and ::1. This permission is not serialized and
+    /// must never be enabled by a server-side/Optimized transport.
+    public func validate(allowHTTPOnLoopback: Bool = false) throws {
         guard version == 1 else { throw LLMBYOKConfigurationValidationError.unsupportedVersion }
         guard let url = URLComponents(url: baseURL, resolvingAgainstBaseURL: false),
-              url.scheme?.lowercased() == "https", let host = url.host, !host.isEmpty,
+              let scheme = url.scheme?.lowercased(), let host = url.host, !host.isEmpty,
+              scheme == "https" || (allowHTTPOnLoopback && scheme == "http"
+                  && ["localhost", "127.0.0.1", "[::1]", "::1"].contains(host.lowercased())),
               url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
               url.port.map({ (1...65535).contains($0) }) ?? true,
               !url.percentEncodedHost.orEmpty.contains("%"),
